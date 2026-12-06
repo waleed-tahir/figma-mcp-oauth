@@ -6,7 +6,7 @@ Zero dependencies. Works with **Claude Code**, **Antigravity**, **Cursor**, **Cl
 
 ---
 
-## 💡 The Problem
+## The Problem
 
 Figma's official remote MCP server at `https://mcp.figma.com/mcp` provides 40+ deep tools for inspecting designs, reading dev mode code, generating vector layouts (`use_figma`), and extracting design tokens. However, connecting to it from developer tools and AI IDEs frequently fails due to three obstacles:
 
@@ -16,7 +16,7 @@ Figma's official remote MCP server at `https://mcp.figma.com/mcp` provides 40+ d
 
 ---
 
-## ⚡ The Solution
+## The Solution
 
 `figma-mcp-oauth` automates the entire RFC 7591 DCR and RFC 7636 PKCE handshake in a single command using **pure Python standard library** (no `pip install` required):
 
@@ -48,7 +48,7 @@ Figma's official remote MCP server at `https://mcp.figma.com/mcp` provides 40+ d
 
 ---
 
-## 🚀 Quickstart
+## Quickstart
 
 Run with Python 3.8+ (no installation or external packages needed):
 
@@ -72,7 +72,7 @@ python figma_mcp_auth.py
 
 ---
 
-## ⚙️ Command-Line Options
+## Command-Line Options
 
 ```
 usage: figma_mcp_auth.py [-h] [--port PORT] [--client-name CLIENT_NAME]
@@ -94,7 +94,7 @@ options:
 
 ---
 
-## 🔍 Deep Dive: The "Antigravity Problem" Explained
+## Deep Dive: The "Antigravity Problem" Explained
 
 If you are using **Google Antigravity IDE**, you have likely encountered this exact failure mode when trying to connect Figma:
 
@@ -123,7 +123,7 @@ In Antigravity's Electron architecture, calls to `window.open` inside the plugin
 When users try to work around this by manually creating an OAuth app in Figma, authorizing in their own browser, and pasting the resulting code into Antigravity's `[Paste code]` box, Antigravity's Language Server (`CompleteMcpOAuth`) immediately rejects it:
 
 ```log
-interceptor.go:70] /exa.language_server_pb.LanguageServerService/CompleteMcpOAuth: 
+interceptor.go:70] /exa.language_server_pb.LanguageServerService/CompleteMcpOAuth:
 failed to exchange code for token: oauth2: "invalid_grant" "An error occurred processing your request"
 ```
 
@@ -145,7 +145,7 @@ Once injected, Antigravity instantly establishes a connection to `https://mcp.fi
 
 ---
 
-## 🛠️ Editor Configurations
+## Editor Configurations
 
 If you prefer to configure your editor manually, add the following entry to your MCP configuration file using the generated access token:
 
@@ -161,10 +161,7 @@ If you prefer to configure your editor manually, add the following entry to your
       "url": "https://mcp.figma.com/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-      }
-    }
-  }
-}
+
 ```
 
 ### 2. Cursor
@@ -177,10 +174,7 @@ If you prefer to configure your editor manually, add the following entry to your
       "url": "https://mcp.figma.com/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-      }
-    }
-  }
-}
+
 ```
 
 ### 3. Google Antigravity / Gemini CLI
@@ -193,10 +187,7 @@ If you prefer to configure your editor manually, add the following entry to your
       "url": "https://mcp.figma.com/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-      }
-    }
-  }
-}
+
 ```
 
 ### 4. VS Code (Cline / Roo Code)
@@ -209,15 +200,12 @@ Add to your extension's MCP Settings JSON:
       "url": "https://mcp.figma.com/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_ACCESS_TOKEN"
-      }
-    }
-  }
-}
+
 ```
 
 ---
 
-## 🖥️ Headless / SSH / Remote Containers Mode
+## Headless / SSH / Remote Containers Mode
 
 If you are running on a remote server or container without a local graphical browser:
 
@@ -232,7 +220,7 @@ python figma_mcp_auth.py --manual
 
 ---
 
-## 🔄 Refreshing Expired Tokens
+## Refreshing Expired Tokens
 
 Figma access tokens typically remain valid for **90 days**. When your token nears expiration, refresh it seamlessly without re-authenticating in the browser:
 
@@ -242,7 +230,7 @@ python figma_mcp_auth.py --refresh
 
 ---
 
-## 🔒 Security & Privacy
+## Security & Privacy
 
 * **Zero telemetry**: This script contains no tracking, telemetry, or third-party SDKs.
 * **Direct communication**: Requests only ever communicate with `api.figma.com` and `mcp.figma.com`.
@@ -251,7 +239,7 @@ python figma_mcp_auth.py --refresh
 
 ---
 
-## 📄 License
+## License
 
 MIT License. See [LICENSE](LICENSE) for details.
 
